@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zomato Expense Tracker Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h1 class="logo">Zomato <span class="blue">Tracker</span></h1>
+        <button id="fetch-btn" class="primary-btn">Fetch Data</button>
+        <div id="status-box">Ready to fetch. Make sure you are logged into Zomato.</div>
+        <div id="progress-container" style="display: none;">
+            <div id="progress-bar"></div>
+        </div>
+        <p class="info-text">Note: Data fetching might take a while depending on your order history size.</p>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h2>Your Order Analytics</h2>
+            <div class="date-range" id="date-range">Date Range: N/A</div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Spent</h3>
+                <p id="total-spent" class="stat-value highlight-red">₹ 0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <p id="total-orders" class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Avg Order Value</h3>
+                <p id="avg-order-value" class="stat-value">₹ 0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Most Expensive Order</h3>
+                <p id="max-order-value" class="stat-value">₹ 0</p>
+            </div>
+        </div>
+
+        <div class="charts-row">
+            <div class="chart-container">
+                <h3>Monthly Spending</h3>
+                <div style="height: 300px;"><canvas id="monthlyChart"></canvas></div>
+            </div>
+        </div>
+
+        <div class="bottom-row">
+            <div class="chart-container half">
+                <h3>Top 10 Restaurants</h3>
+                <ul id="top-restaurants-list" class="restaurant-list">
+                    <!-- List will be injected here -->
+                </ul>
+            </div>
+            <div class="chart-container half">
+                <h3>Top Restaurants by Spend</h3>
+                <div style="height: 300px;"><canvas id="restaurantsChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="libs/chart.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

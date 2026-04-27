@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Zomato Expense Tracker",
+  "version": "1.0",
+  "description": "Calculate your total lifetime spending on Zomato and visualize it in a beautiful dashboard.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Zomato Expense Tracker"
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.zomato.com/*"
+  ]
+}
